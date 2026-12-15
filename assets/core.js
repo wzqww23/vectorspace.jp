@@ -301,7 +301,7 @@
   if (D.classList.contains('stage')) {
     const load = () => {
       const s = document.createElement('script');
-      s.src = 'assets/world.js';
+      s.src = 'assets/world.js?v=' + (D.dataset.wv || '');
       document.body.appendChild(s);
     };
     if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 300 });

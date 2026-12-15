@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the Vector Space Lab site: pages, static posters and essay covers. Run: python3 build.py"""
-import math, pathlib, sys
+import hashlib, math, pathlib, sys
 
 ROOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).parent
 (ROOT / 'assets' / 'covers').mkdir(parents=True, exist_ok=True)
@@ -15,6 +15,11 @@ GLYPH = ('<svg viewBox="0 0 24 24" aria-hidden="true"><g class="ring" fill="none
          '<path d="M22 9.5V14.5"/><path d="M19.95 18.19L18.19 19.95"/><path d="M14.5 22H9.5"/><path d="M5.81 19.95L4.05 18.19"/>'
          '<path d="M2 14.5V9.5"/><path d="M4.05 5.81L5.81 4.05"/><path d="M9.5 2H14.5"/><path d="M18.19 4.05L19.95 5.81"/></g>'
          '<circle class="core" cx="12" cy="12" r="3.2"/></svg>')
+
+def ver(name):
+    """Short content hash, so a changed file gets a new URL and browsers do not keep the old one."""
+    return hashlib.sha1((ROOT / 'assets' / name).read_bytes()).hexdigest()[:8]
+
 
 ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 
@@ -334,7 +339,7 @@ HEAD_JS = ("(function(){var d=document.documentElement;d.classList.add('js');"
 def head(title, desc, search, pre, home=False, extra=''):
     js = HEAD_JS.replace('HOME', 'true' if home else 'false')
     return f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-wv="{ver('world.js')}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -348,7 +353,7 @@ def head(title, desc, search, pre, home=False, extra=''):
 <link rel="icon" href="{pre}assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Takeover Report" href="{pre}rss.xml">
 {FONTS}
-<link rel="stylesheet" href="{pre}assets/site.css">
+<link rel="stylesheet" href="{pre}assets/site.css?v={ver('site.css')}">
 <script>{js}</script>{extra}
 </head>
 <body>
@@ -376,7 +381,7 @@ PILL = '<button class="motion" type="button" hidden aria-pressed="false"><span c
 
 
 def footer(pre, scripts):
-    s = ''.join(f'<script src="{pre}assets/{x}" defer></script>\n' for x in scripts)
+    s = ''.join(f'<script src="{pre}assets/{x}?v={ver(x)}" defer></script>\n' for x in scripts)
     return f'''<footer class="foot">
 <div class="wrap">
 <p class="mark" aria-hidden="true"><span class="mk">Vector Space Lab</span><span class="dot">.</span></p>
