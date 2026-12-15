@@ -3,9 +3,11 @@
 {
   const fig = document.querySelector('.hero-fig');
   const cv = document.getElementById('field');
-  if (fig && cv && cv.getContext) {
+  if (fig && cv && cv.getContext && (document.documentElement.classList.contains('tierc') || !fig.querySelector('.poster'))) {
     const ctx = cv.getContext('2d');
-    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const still0 = matchMedia('(prefers-reduced-motion: reduce)');
+    const noFx = !document.documentElement.classList.contains('fx');
+    const still = { get matches() { return noFx || still0.matches; }, addEventListener: (t, f) => still0.addEventListener(t, f) };
     const probe = (v) => {
       const s = document.createElement('span');
       s.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;color:var(' + v + ')';
@@ -87,6 +89,8 @@
     const place = () => {
       const tags = fig.querySelectorAll('.tag');
       for (const el of tags) {
+        el.style.left = '0';
+        el.style.top = '0';
         el.style.whiteSpace = '';
         el.style.maxWidth = '';
         el.style.textAlign = '';

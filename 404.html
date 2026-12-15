@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
-<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('vsl-motion')==='off')document.documentElement.dataset.motion='off'}catch(e){}</script>
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('vsl-motion')==='off')d.dataset.motion='off'}catch(e){}var m=location.search.match(/[?&]tier=(\w)/),q=m&&m[1];var rm=matchMedia('(prefers-reduced-motion: reduce)').matches||q==='0';var c=navigator.connection,sd=c&&c.saveData;if(!rm)d.classList.add('fx');if(false&&!rm){if(!sd&&q!=='c'&&('WebGL2RenderingContext' in window))d.classList.add('stage');else d.classList.add('tierc')}})()</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,13 +35,13 @@
 <main id="main" class="lost">
 <div class="hero-copy">
 <h1 style="margin:0;font-weight:400;font-size:clamp(44px,6vw,88px);line-height:1.02;letter-spacing:-.022em">This page doesn’t exist.</h1>
-<p class="hero-links"><a class="go" href="index.html"><span class="arr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>Back to Vector Space Lab</a></p>
+<p class="hero-links"><a class="go" href="index.html"><span class="arr"><span class="mg"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></span>Back to Vector Space Lab</a></p>
 </div>
 <figure class="hero-fig" aria-hidden="true"><canvas id="field"></canvas><span class="tag core" data-core>lost</span></figure>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p class="mark" aria-hidden="true">Vector Space Lab<span>.</span></p>
+<p class="mark" aria-hidden="true"><span class="mk">Vector Space Lab</span><span class="dot">.</span></p>
 <div class="foot-row">
 <span>© 2026 Vector Space Lab</span>
 <nav aria-label="Footer">
@@ -52,7 +52,8 @@
 </div>
 </div>
 </footer>
-<script src="assets/field.js"></script>
-<script src="assets/site.js"></script>
+<button class="motion" type="button" hidden aria-pressed="false"><span class="ic" aria-hidden="true"></span><span class="lbl">Pause motion</span></button>
+<script src="assets/field.js" defer></script>
+<script src="assets/core.js" defer></script>
 </body>
 </html>
