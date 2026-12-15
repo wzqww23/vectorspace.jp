@@ -608,6 +608,14 @@ in vec4 vC;out vec4 o;void main(){o=vC;}`;
 
     // camera
     const hr = rect(heroFig), fr = rect(frameEl), lr = rect(loopEl);
+    // The belief frame is sticky. The camera parks both figures where that frame sticks:
+    // the hero picture rises with the page only until it reaches that spot, and the frame
+    // is held there before it arrives. Without this the picture follows the hero figure
+    // off the top and swings back to the frame coming up from below.
+    const pin = parseFloat(getComputedStyle(frameEl).top) || 0;
+    if (fr.y > pin) fr.y = pin;
+    const park = pin + fr.h / 2;
+    if (hr.y + hr.h / 2 < park) hr.y = park - hr.h / 2;
     let K = key(hr, [0, 0], 1.35, lerp(0.8, 0.72, h), lerp(0, 6, h), lerp(0, 4, h));
     K = lerpK(K, key(fr, [0, 0], 1.35, 0.66, 6, 8), eio(ss(0, 0.35, fS)));
     K = lerpK(K, key(fr, [0, 0], 1.35, 0.6, -4, 8), eio(ss(0.75, 1, fR)));
@@ -619,6 +627,7 @@ in vec4 vC;out vec4 o;void main(){o=vC;}`;
     const RL = 1.2;
     const KR = { r: vr, wc: [0, 0], s: (0.22 * lr.w) / RL, yaw: 0, pitch: 0 };
     K = lerpK(K, KR, eio(ringMix));
+    if (NOSMOOTH) window.__vslK = { x: K.r.x + K.r.w / 2, y: K.r.y + K.r.h / 2, s: K.s, hy: hr.y + hr.h / 2, fy: fr.y + fr.h / 2, h, fS };
     const cen = [K.r.x + K.r.w / 2, K.r.y + K.r.h / 2];
     const lean = fine && fU > 0.4 && fH <= 0 ? [(m[0] - cen[0]) / vw * 3, (m[1] - cen[1]) / vh * 3] : [0, 0];
     const yaw = (K.yaw + lean[0]) * D2R, pitch = (K.pitch + lean[1]) * D2R;
