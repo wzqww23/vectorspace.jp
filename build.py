@@ -531,16 +531,10 @@ home = head(
 <h2 id="contact-h" class="statement fill">{fill([('Work on AI that runs companies, not only tasks.', False)])}</h2>
 {mini_svg()}
 </div>
-<div class="contact">
+<div class="contact one">
 <div>
-<h3>Researchers and engineers</h3>
-<p>Send something you have built and a few lines on why this problem matters to you.</p>
-<a class="mail" href="mailto:[RESEARCH EMAIL]"><span class="mi">[RESEARCH EMAIL]</span></a>
-</div>
-<div>
-<h3>Investors</h3>
-<p>If you share the thesis, we’d like to talk.</p>
-<a class="mail" href="mailto:[INVESTOR EMAIL]"><span class="mi">[INVESTOR EMAIL]</span></a>
+<p>Researchers and engineers: send something you have built and a few lines on why this problem matters to you. Investors: if you share the thesis, we’d like to talk.</p>
+<a class="mail" href="mailto:info@vectorspace.jp"><span class="mi">info@vectorspace.jp</span></a>
 </div>
 </div>
 </div>
@@ -627,7 +621,7 @@ e = head(
 </div>
 <div class="end">
 <a class="uline" href="index.html">← All writing</a>
-<span style="color:var(--mute)">Write to us: <a class="inl" href="mailto:[RESEARCH EMAIL]">[RESEARCH EMAIL]</a></span>
+<span style="color:var(--mute)">Write to us: <a class="inl" href="mailto:info@vectorspace.jp">info@vectorspace.jp</a></span>
 </div>
 <div class="next"><small>Next · Forthcoming</small><span>AI agents don’t know how to wait</span>
 <img class="nx" src="../assets/covers/{cover_key(None, ESSAYS[1][1])}.svg" alt="" width="160" height="100" loading="lazy"></div>
