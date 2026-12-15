@@ -181,6 +181,11 @@ img,svg,canvas{max-width:100%}
 .essay .body{margin-top:clamp(48px,6vw,80px);display:flex;flex-direction:column;gap:26px;font-size:20px;line-height:1.65}
 .essay .body p{margin:0}
 .essay .body>p:first-child::first-letter{float:left;font-size:4.4em;line-height:.82;padding:.08em .1em 0 0;color:var(--accent)}
+.essay .body h2{margin:40px 0 -4px;font-weight:400;font-size:clamp(28px,3.2vw,38px);line-height:1.15;letter-spacing:-.015em}
+.essay .body strong{font-weight:600}
+.essay .fig-wide{margin:18px 0;width:min(1040px,calc(100vw - 2*var(--gut)));margin-inline:calc(50% - min(520px,50vw - var(--gut)))}
+.essay .fig-wide svg{display:block;width:100%;height:auto;border-radius:4px}
+@media (prefers-color-scheme:dark){.essay .fig-wide svg{filter:brightness(.9)}}
 .essay .hold{padding:26px 28px;border:1px dashed var(--rule);font:15px/1.6 var(--mono);color:var(--mute)}
 .essay .end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:72px;padding-top:20px;border-top:1px solid var(--rule);font:14px/1.5 var(--mono)}
 .essay .end a{color:var(--ink);position:relative;padding:10px 0}

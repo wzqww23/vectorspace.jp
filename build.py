@@ -18,6 +18,9 @@ GLYPH = ('<svg viewBox="0 0 24 24" aria-hidden="true"><g class="ring" fill="none
 
 ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 
+PUBLISHED = {'nobody-is-training-ai-to-run-a-company': '15 December 2026'}
+PUBDATE = {'nobody-is-training-ai-to-run-a-company': 'Tue, 15 Dec 2026 09:00:00 +0900'}
+
 ESSAYS = [
     ('nobody-is-training-ai-to-run-a-company', 'Nobody is training AI to run a company', True),
     (None, "AI agents don’t know how to wait", False),
@@ -399,7 +402,7 @@ def essay_rows(pre, home):
         thumb = f'<img class="th" src="{pre}assets/covers/{key}.svg" alt="" width="160" height="100" loading="lazy">'
         if live:
             href = f'{pre}writing/{slug}.html'
-            meta = 'Read' if home else '[DATE]'
+            meta = 'Read' if home else PUBLISHED.get(slug, '')
             cls = ' class="lead-row"' if i == 0 else ''
             rows.append(f'<li{cls} style="--i:{i}" data-cover="{key}"><a href="{href}">{thumb}'
                         f'<span class="t" style="view-transition-name:e-{slug}">{title}</span><span class="m">{meta}{ARROW}</span></a></li>')
@@ -564,22 +567,58 @@ w = head(
 ''' + footer('../', ['core.js'])
 (ROOT / 'writing' / 'index.html').write_text(w, encoding='utf-8')
 
+
+# ---------- essay text from Markdown ----------
+import html as _html, re as _re
+
+
+def _inline(t):
+    t = _html.escape(t, quote=False)
+    t = _re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+    t = _re.sub(r'\*(.+?)\*', r'<em>\1</em>', t)
+    t = t.replace("'", '’')
+    t = _re.sub(r'"([^"]+)"', r'“\1”', t)
+    return t
+
+
+def essay_from_md(slug):
+    src = ROOT / 'essays' / slug
+    blocks = (src / 'essay.md').read_text(encoding='utf-8').strip().split('\n\n')
+    title = blocks[0].lstrip('# ').strip()
+    dek = blocks[1].strip().strip('*')
+    out = []
+    for b in blocks[2:]:
+        b = b.strip()
+        m = _re.fullmatch(r'!\[(.*)\]\((?:figures/)?(.+\.svg)\)', b, _re.S)
+        if m:
+            alt, fn = m.groups()
+            svg = (src / fn).read_text(encoding='utf-8')
+            svg = _re.sub(r'<\?xml[^>]*>\s*', '', svg)
+            svg = svg.replace('<svg ', '<svg class="fg" ', 1)
+            svg = _re.sub(r'aria-label="[^"]*"', 'aria-label="' + _html.escape(alt) + '"', svg, count=1)
+            out.append(f'<figure class="fig-wide">{svg}</figure>')
+        elif b.startswith('## '):
+            out.append(f'<h2>{_inline(b[3:])}</h2>')
+        else:
+            out.append(f'<p>{_inline(" ".join(b.split()))}</p>')
+    return title, dek, '\n'.join(out)
+
 # ---------- essay template ----------
 SLUG = 'nobody-is-training-ai-to-run-a-company'
+E_TITLE, E_DEK, E_BODY = essay_from_md(SLUG)
 e = head(
-    'Nobody is training AI to run a company — Vector Space Lab',
-    'Models are trained and scored on tasks; the economy runs on companies.',
+    E_TITLE + ' — Vector Space Lab',
+    E_DEK,
     'An essay page from Vector Space Lab’s Takeover Report series. A visitor reads a long-form essay in one serif column '
-    'under a line-drawing cover, with a reading progress line at the top and a link to the next essay.',
+    'with wide line drawings between sections, under a line-drawing cover, with a reading progress line at the top and a link to the next essay.',
     '../') + '<div class="progress" aria-hidden="true"></div>\n' + header('../', False) + f'''<main id="main">
 <article class="essay">
 <div class="cover-band" style="view-transition-name:c-{SLUG}">{cover_svg(SLUG)}</div>
-<p class="meta" data-decode>Takeover Report · [DATE]</p>
-<h1 style="view-transition-name:e-{SLUG}" aria-label="Nobody is training AI to run a company">{words('Nobody is training AI to run a company')}</h1>
-<p class="dek">Labs measure models on tasks with a clear end. A company is judged over months and years, and almost everything it does sits around the task it sells.</p>
+<p class="meta" data-decode>Takeover Report · {PUBLISHED[SLUG]}</p>
+<h1 style="view-transition-name:e-{SLUG}" aria-label="{E_TITLE}">{words(E_TITLE)}</h1>
+<p class="dek">{_inline(E_DEK)}</p>
 <div class="body">
-<p>Frontier models are trained and scored on tasks: write the function, answer the question, finish the run. The economy does not run on tasks. It runs on companies, and companies are judged over months and years by the people who depend on them.</p>
-<p class="hold">[Essay text]</p>
+{E_BODY}
 </div>
 <div class="end">
 <a class="uline" href="index.html">← All writing</a>
@@ -620,7 +659,9 @@ nf = head(
 <link>https://vectorspace.jp/</link>
 <description>Field notes from a self-driving company.</description>
 <language>en</language>
-</channel>
+'''
+    + ''.join(f'<item><title>{t}</title><link>https://vectorspace.jp/writing/{sl}.html</link><guid>https://vectorspace.jp/writing/{sl}.html</guid><pubDate>{PUBDATE[sl]}</pubDate></item>\n' for sl, t, live in ESSAYS if live)
+    + '''</channel>
 </rss>
 ''')
 print('ok')
