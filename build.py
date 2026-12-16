@@ -409,10 +409,15 @@ def footer(pre, scripts):
 '''
 
 
+def essay_ver(slug, name):
+    """Short content hash of an essay's own file, so a replaced cover gets a new URL."""
+    return hashlib.sha1((ROOT / 'essays' / slug / name).read_bytes()).hexdigest()[:8]
+
+
 def thumb_img(cls, pre, slug, key):
     """A small cover: the essay's own cover thumbnail if it has one, else its generated line field."""
     if slug and (ROOT / 'essays' / slug / 'cover-thumb.png').exists():
-        return f'<img class="{cls} art" src="{pre}essays/{slug}/cover-thumb.png" alt="" width="160" height="100" loading="lazy">'
+        return f'<img class="{cls} art" src="{pre}essays/{slug}/cover-thumb.png?v={essay_ver(slug, 'cover-thumb.png')}" alt="" width="160" height="100" loading="lazy">'
     return f'<img class="{cls}" src="{pre}assets/covers/{key}.svg" alt="" width="160" height="100" loading="lazy">'
 
 
@@ -425,7 +430,7 @@ def essay_rows(pre, home):
             href = f'{pre}writing/{slug}.html'
             meta = 'Read' if home else PUBLISHED.get(slug, '')
             cls = ' class="lead-row"' if i == 0 else ''
-            img = (f' data-img="{pre}essays/{slug}/cover-thumb.png"'
+            img = (f' data-img="{pre}essays/{slug}/cover-thumb.png?v={essay_ver(slug, "cover-thumb.png")}"'
                    if (ROOT / 'essays' / slug / 'cover-thumb.png').exists() else '')
             rows.append(f'<li{cls} style="--i:{i}" data-cover="{key}"{img}><a href="{href}">{thumb}'
                         f'<span class="t" style="view-transition-name:e-{slug}">{title}</span><span class="m">{meta}{ARROW}</span></a></li>')
@@ -626,7 +631,7 @@ def top_cover(slug):
     series number, title and title image) when it has one, else the generated line field."""
     if slug and (ROOT / 'essays' / slug / 'cover.png').exists():
         return (f'<div class="cover-band art" style="view-transition-name:c-{slug}">'
-                f'<img src="../essays/{slug}/cover.png" alt="" width="1500" height="600" decoding="async"></div>')
+                f'<img src="../essays/{slug}/cover.png?v={essay_ver(slug, 'cover.png')}" alt="" width="1500" height="600" decoding="async"></div>')
     return f'<div class="cover-band" style="view-transition-name:c-{slug}">{cover_svg(slug)}</div>'
 
 
