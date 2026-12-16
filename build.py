@@ -24,13 +24,16 @@ def ver(name):
 ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 
 PUBLISHED = {'nobody-is-training-ai-to-run-a-company': '15 December 2026',
-             'the-first-ai-run-companies-will-sell-to-governments': '16 December 2026'}
+             'the-first-ai-run-companies-will-sell-to-governments': '16 December 2026',
+             'bureaucracy-is-the-first-job-ai-takes-over-and-it-is-never-finished': '16 December 2026'}
 PUBDATE = {'nobody-is-training-ai-to-run-a-company': 'Tue, 15 Dec 2026 09:00:00 +0900',
-           'the-first-ai-run-companies-will-sell-to-governments': 'Wed, 16 Dec 2026 09:00:00 +0900'}
+           'the-first-ai-run-companies-will-sell-to-governments': 'Wed, 16 Dec 2026 09:00:00 +0900',
+           'bureaucracy-is-the-first-job-ai-takes-over-and-it-is-never-finished': 'Wed, 16 Dec 2026 23:00:00 +0900'}
 
 ESSAYS = [
     ('nobody-is-training-ai-to-run-a-company', 'Nobody is training AI to run a company', True),
     ('the-first-ai-run-companies-will-sell-to-governments', 'The first AI-run companies will sell to governments', True),
+    ('bureaucracy-is-the-first-job-ai-takes-over-and-it-is-never-finished', 'Bureaucracy is the first job AI takes over, and it is never finished', True),
     (None, "AI agents don’t know how to wait", False),
     (None, "Language models don’t know what anything costs", False),
     (None, 'AI has memory but no institutional memory', False),
