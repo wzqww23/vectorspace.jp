@@ -409,16 +409,25 @@ def footer(pre, scripts):
 '''
 
 
+def thumb_img(cls, pre, slug, key):
+    """A small cover: the essay's own cover thumbnail if it has one, else its generated line field."""
+    if slug and (ROOT / 'essays' / slug / 'cover-thumb.png').exists():
+        return f'<img class="{cls} art" src="{pre}essays/{slug}/cover-thumb.png" alt="" width="160" height="100" loading="lazy">'
+    return f'<img class="{cls}" src="{pre}assets/covers/{key}.svg" alt="" width="160" height="100" loading="lazy">'
+
+
 def essay_rows(pre, home):
     rows = []
     for i, (slug, title, live) in enumerate(ESSAYS):
         key = cover_key(slug, title)
-        thumb = f'<img class="th" src="{pre}assets/covers/{key}.svg" alt="" width="160" height="100" loading="lazy">'
+        thumb = thumb_img('th', pre, slug, key)
         if live:
             href = f'{pre}writing/{slug}.html'
             meta = 'Read' if home else PUBLISHED.get(slug, '')
             cls = ' class="lead-row"' if i == 0 else ''
-            rows.append(f'<li{cls} style="--i:{i}" data-cover="{key}"><a href="{href}">{thumb}'
+            img = (f' data-img="{pre}essays/{slug}/cover-thumb.png"'
+                   if (ROOT / 'essays' / slug / 'cover-thumb.png').exists() else '')
+            rows.append(f'<li{cls} style="--i:{i}" data-cover="{key}"{img}><a href="{href}">{thumb}'
                         f'<span class="t" style="view-transition-name:e-{slug}">{title}</span><span class="m">{meta}{ARROW}</span></a></li>')
         else:
             rows.append(f'<li class="soon" style="--i:{i}" data-cover="{key}"><div class="row">{thumb}<span class="t">{title}</span>'
@@ -613,11 +622,11 @@ def essay_from_md(slug):
 
 # ---------- essay template ----------
 def top_cover(slug):
-    """The band at the top of an essay: the essay's own title image (essays/<slug>/cover.svg, the cover figure
-    cropped as on the X cover) when it has one, else the generated line field."""
-    f = ROOT / 'essays' / slug / 'cover.svg'
-    if f.exists():
-        return f'<div class="cover-band art" style="view-transition-name:c-{slug}">{f.read_text(encoding="utf-8").strip()}</div>'
+    """The band at the top of an essay: the essay's own cover (essays/<slug>/cover.png, the X cover with the
+    series number, title and title image) when it has one, else the generated line field."""
+    if slug and (ROOT / 'essays' / slug / 'cover.png').exists():
+        return (f'<div class="cover-band art" style="view-transition-name:c-{slug}">'
+                f'<img src="../essays/{slug}/cover.png" alt="" width="1500" height="600" decoding="async"></div>')
     return f'<div class="cover-band" style="view-transition-name:c-{slug}">{cover_svg(slug)}</div>'
 
 
@@ -626,7 +635,7 @@ def essay_page(SLUG, NEXT):
   n_slug, n_title, n_live = NEXT
   if n_live:
     nxt = (f'<a class="next" href="{n_slug}.html"><small>Next · Read</small><span>{n_title}</span>'
-           f'<img class="nx" src="../assets/covers/{cover_key(n_slug, n_title)}.svg" alt="" width="160" height="100" loading="lazy"></a>')
+           + thumb_img('nx', '../', n_slug, cover_key(n_slug, n_title)) + '</a>')
   else:
     nxt = (f'<div class="next"><small>Next · Forthcoming</small><span>{n_title}</span>'
            f'<img class="nx" src="../assets/covers/{cover_key(None, n_title)}.svg" alt="" width="160" height="100" loading="lazy"></div>')

@@ -268,7 +268,7 @@
       if (cur !== li) {
         const first = !cur;
         cur = li;
-        get(k).then((svg) => {
+        (li.dataset.img ? Promise.resolve('<img src="' + li.dataset.img + '" alt="">') : get(k)).then((svg) => {
           if (cur !== li) return;
           float.innerHTML = svg;
           float.classList.toggle('flow', !li.classList.contains('soon') && !paused());
