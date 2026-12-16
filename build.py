@@ -612,6 +612,15 @@ def essay_from_md(slug):
     return title, dek, '\n'.join(out)
 
 # ---------- essay template ----------
+def top_cover(slug):
+    """The band at the top of an essay: the essay's own title image (essays/<slug>/cover.svg, the cover figure
+    cropped as on the X cover) when it has one, else the generated line field."""
+    f = ROOT / 'essays' / slug / 'cover.svg'
+    if f.exists():
+        return f'<div class="cover-band art" style="view-transition-name:c-{slug}">{f.read_text(encoding="utf-8").strip()}</div>'
+    return f'<div class="cover-band" style="view-transition-name:c-{slug}">{cover_svg(slug)}</div>'
+
+
 def essay_page(SLUG, NEXT):
   E_TITLE, E_DEK, E_BODY = essay_from_md(SLUG)
   n_slug, n_title, n_live = NEXT
@@ -628,7 +637,7 @@ def essay_page(SLUG, NEXT):
     'with wide line drawings between sections, under a line-drawing cover, with a reading progress line at the top and a link to the next essay.',
     '../') + '<div class="progress" aria-hidden="true"></div>\n' + header('../', False) + f'''<main id="main">
 <article class="essay">
-<div class="cover-band" style="view-transition-name:c-{SLUG}">{cover_svg(SLUG)}</div>
+{top_cover(SLUG)}
 <p class="meta" data-decode>Takeover Report · {PUBLISHED[SLUG]}</p>
 <h1 style="view-transition-name:e-{SLUG}" aria-label="{E_TITLE}">{words(E_TITLE)}</h1>
 <p class="dek">{_inline(E_DEK)}</p>
