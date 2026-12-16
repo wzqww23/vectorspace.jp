@@ -23,11 +23,14 @@ def ver(name):
 
 ARROW = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 
-PUBLISHED = {'nobody-is-training-ai-to-run-a-company': '15 December 2026'}
-PUBDATE = {'nobody-is-training-ai-to-run-a-company': 'Tue, 15 Dec 2026 09:00:00 +0900'}
+PUBLISHED = {'nobody-is-training-ai-to-run-a-company': '15 December 2026',
+             'the-first-ai-run-companies-will-sell-to-governments': '16 December 2026'}
+PUBDATE = {'nobody-is-training-ai-to-run-a-company': 'Tue, 15 Dec 2026 09:00:00 +0900',
+           'the-first-ai-run-companies-will-sell-to-governments': 'Wed, 16 Dec 2026 09:00:00 +0900'}
 
 ESSAYS = [
     ('nobody-is-training-ai-to-run-a-company', 'Nobody is training AI to run a company', True),
+    ('the-first-ai-run-companies-will-sell-to-governments', 'The first AI-run companies will sell to governments', True),
     (None, "AI agents don’t know how to wait", False),
     (None, "Language models don’t know what anything costs", False),
     (None, 'AI has memory but no institutional memory', False),
@@ -603,9 +606,16 @@ def essay_from_md(slug):
     return title, dek, '\n'.join(out)
 
 # ---------- essay template ----------
-SLUG = 'nobody-is-training-ai-to-run-a-company'
-E_TITLE, E_DEK, E_BODY = essay_from_md(SLUG)
-e = head(
+def essay_page(SLUG, NEXT):
+  E_TITLE, E_DEK, E_BODY = essay_from_md(SLUG)
+  n_slug, n_title, n_live = NEXT
+  if n_live:
+    nxt = (f'<a class="next" href="{n_slug}.html"><small>Next · Read</small><span>{n_title}</span>'
+           f'<img class="nx" src="../assets/covers/{cover_key(n_slug, n_title)}.svg" alt="" width="160" height="100" loading="lazy"></a>')
+  else:
+    nxt = (f'<div class="next"><small>Next · Forthcoming</small><span>{n_title}</span>'
+           f'<img class="nx" src="../assets/covers/{cover_key(None, n_title)}.svg" alt="" width="160" height="100" loading="lazy"></div>')
+  e = head(
     E_TITLE + ' — Vector Space Lab',
     E_DEK,
     'An essay page from Vector Space Lab’s Takeover Report series. A visitor reads a long-form essay in one serif column '
@@ -623,13 +633,17 @@ e = head(
 <a class="uline" href="index.html">← All writing</a>
 <span style="color:var(--mute)">Write to us: <a class="inl" href="mailto:info@vectorspace.jp">info@vectorspace.jp</a></span>
 </div>
-<div class="next"><small>Next · Forthcoming</small><span>AI agents don’t know how to wait</span>
-<img class="nx" src="../assets/covers/{cover_key(None, ESSAYS[1][1])}.svg" alt="" width="160" height="100" loading="lazy"></div>
+{nxt}
 <div style="height:clamp(88px,11vw,160px)"></div>
 </article>
 </main>
 ''' + footer('../', ['core.js'])
-(ROOT / 'writing' / f'{SLUG}.html').write_text(e, encoding='utf-8')
+  (ROOT / 'writing' / f'{SLUG}.html').write_text(e, encoding='utf-8')
+
+
+for _i, (_slug, _title, _live) in enumerate(ESSAYS):
+    if _live:
+        essay_page(_slug, ESSAYS[_i + 1])
 
 # ---------- 404 ----------
 nf = head(
