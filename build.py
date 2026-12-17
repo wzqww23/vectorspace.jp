@@ -28,13 +28,15 @@ PUBLISHED = {'nobody-is-training-ai-to-run-a-company': '15 December 2026',
              'bureaucracy-is-the-first-job-ai-takes-over-and-it-is-never-finished': '16 December 2026',
              'an-ai-that-says-no-is-telling-you-who-to-become': '16 December 2026',
              'ai-agents-dont-know-how-to-wait': '17 December 2026',
-             'ai-can-break-the-master-apprentice-system': '17 December 2026'}
+             'ai-can-break-the-master-apprentice-system': '17 December 2026',
+             'even-a-perfect-robot-would-have-to-ask-which-key-fits': '18 December 2026'}
 PUBDATE = {'nobody-is-training-ai-to-run-a-company': 'Tue, 15 Dec 2026 09:00:00 +0900',
            'the-first-ai-run-companies-will-sell-to-governments': 'Wed, 16 Dec 2026 09:00:00 +0900',
            'bureaucracy-is-the-first-job-ai-takes-over-and-it-is-never-finished': 'Wed, 16 Dec 2026 23:00:00 +0900',
            'an-ai-that-says-no-is-telling-you-who-to-become': 'Wed, 16 Dec 2026 23:55:00 +0900',
            'ai-agents-dont-know-how-to-wait': 'Thu, 17 Dec 2026 13:00:00 +0900',
-           'ai-can-break-the-master-apprentice-system': 'Thu, 17 Dec 2026 23:00:00 +0900'}
+           'ai-can-break-the-master-apprentice-system': 'Thu, 17 Dec 2026 23:00:00 +0900',
+           'even-a-perfect-robot-would-have-to-ask-which-key-fits': 'Fri, 18 Dec 2026 01:45:00 +0900'}
 
 ESSAYS = [
     ('nobody-is-training-ai-to-run-a-company', 'Nobody is training AI to run a company', True),
@@ -43,6 +45,7 @@ ESSAYS = [
     ('an-ai-that-says-no-is-telling-you-who-to-become', 'An AI that says no is telling you who to become', True),
     ('ai-agents-dont-know-how-to-wait', "AI agents don’t know how to wait", True),
     ('ai-can-break-the-master-apprentice-system', 'AI can break the master-apprentice system', True),
+    ('even-a-perfect-robot-would-have-to-ask-which-key-fits', 'Even a perfect robot would have to ask which key fits', True),
     (None, "Language models don’t know what anything costs", False),
     (None, 'AI has memory but no institutional memory', False),
     (None, 'The training data for AI that runs companies is inside companies', False),
