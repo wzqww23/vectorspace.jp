@@ -39,7 +39,7 @@ PUBDATE = {'nobody-is-training-ai-to-run-a-company': 'Tue, 15 Dec 2026 09:00:00 
            'even-a-perfect-robot-would-have-to-ask-which-key-fits': 'Fri, 18 Dec 2026 01:45:00 +0900'}
 
 ESSAYS = [
-    ('nobody-is-training-ai-to-run-a-company', 'Nobody is training AI to run a company', True),
+    ('nobody-is-training-ai-to-run-a-company', 'Nobody has trained an AI to run a company', True),
     ('the-first-ai-run-companies-will-sell-to-governments', 'The first AI-run companies will sell to governments', True),
     ('bureaucracy-is-the-first-job-ai-takes-over-and-it-is-never-finished', 'Bureaucracy is the first job AI takes over, and it is never finished', True),
     ('an-ai-that-says-no-is-telling-you-who-to-become', 'An AI that says no is telling you who to become', True),
